@@ -42,6 +42,9 @@ final class AppModel: ObservableObject {
             timetable = .sample
             persist()
         }
+        // Refresh the widgets on every launch, so they pick up a newly installed
+        // version of the app straight away.
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func persist() {

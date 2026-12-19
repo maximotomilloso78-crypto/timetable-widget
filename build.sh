@@ -112,6 +112,10 @@ install_app() {
   "$lsregister" -u "$PWD/$APP" >/dev/null 2>&1 || true
   "$lsregister" -f "$dest" >/dev/null 2>&1 || true
   pluginkit -a "$dest/Contents/PlugIns/TimetableWidget.appex" >/dev/null 2>&1 || true
+  # A widget process left over from the previous version keeps drawing with the
+  # old build number, and macOS throws those drawings away (black widgets).
+  # Stop it; macOS starts the new one when it next needs the widget.
+  pkill -f "$APP_NAME.app/Contents/PlugIns/TimetableWidget.appex/" 2>/dev/null || true
   open "$dest"
   echo "✓ Installed. Right-click your desktop → Edit Widgets → search “Timetable Widget”."
 }
