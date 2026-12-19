@@ -1,0 +1,100 @@
+# Timetable Widget
+
+A minimalist class timetable for macOS, with native desktop widgets that show
+what you have **now** and what's **next**.
+
+![Timetable Widget widgets](docs/widgets-light.png)
+
+![Timetable Widget app](docs/app-light.png)
+
+## Features
+
+- **Week editor.** Your classes as color-coded blocks on a clean weekly grid.
+  Double-click the grid to add a class there, click a block to edit it, and
+  right-click it to duplicate or delete.
+- **Subjects.** Give each subject a name, teacher and color once, then reuse it
+  across the week. Add a class to several days in one go.
+- **Desktop widgets**
+  - **Up Next** (small, medium): the current class with a progress bar and the
+    time left, or a countdown to the next one, plus what comes after.
+  - **Today** (large): the whole day, with past classes faded and the current
+    one highlighted.
+  - **Week** (large, extra large): a small grid of your week with a "now" line.
+- Light and dark mode, and it follows your locale's 12/24-hour time.
+- Export and import your timetable as JSON.
+
+## Install
+
+You need **macOS 14 Sonoma or later** and Apple's free **Command Line Tools**
+(you don't need the full Xcode app):
+
+```bash
+xcode-select --install
+```
+
+Then build and install:
+
+```bash
+git clone https://github.com/maximotomilloso78-crypto/timetable-widget.git
+cd timetable-widget
+./build.sh install
+```
+
+This builds `Timetable Widget.app`, copies it to `/Applications` and opens it.
+It never replaces a different app that happens to have the same name.
+
+**Add the widget:** right-click the desktop → **Edit Widgets…** → search for
+**Timetable Widget** → drag **Up Next**, **Today** or **Week** onto your desktop.
+
+> The app is signed ad hoc for your own Mac. If you copy the built app to
+> another Mac, run `./build.sh install` there instead.
+
+## Build commands
+
+| Command | What it does |
+| --- | --- |
+| `./build.sh` | Build `build/Timetable Widget.app` |
+| `./build.sh install` | Build, install to `/Applications` and launch |
+| `./build.sh previews` | Render widget and app screenshots into `docs/` |
+| `./build.sh icon` | Redraw `Resources/AppIcon.icns` |
+| `ARCHS="arm64 x86_64" ./build.sh` | Universal build |
+| `BUNDLE_ID=com.you.timetable ./build.sh` | Use your own bundle identifier |
+
+## How it works
+
+The project has no Xcode project file. `build.sh` compiles the app and the widget
+extension with `swiftc`, puts them together into an app bundle and signs it.
+Like Xcode, it links the extension with `-e _NSExtensionMain`. With Swift's plain
+`main` the widget process would start, register its widgets and exit at once,
+and macOS would never list it.
+
+```
+Sources/
+  Shared/     model, schedule logic, storage, palette (app + widget)
+  App/        SwiftUI app: week grid, editors, settings
+  WidgetUI/   widget views (also used to render previews)
+  Widget/     WidgetKit bundle and timeline provider
+  Previews/   renders README screenshots with ImageRenderer
+Resources/    Info.plists, entitlements, app icon
+Scripts/      icon generator
+```
+
+The app saves your timetable to
+`~/Library/Application Support/Timetable Widget/timetable.json`, then asks WidgetKit to
+reload. Widgets have to run sandboxed, so the widget gets a read-only exception
+for that one folder (`Resources/Widget.entitlements`). This avoids App Groups,
+which would need a paid Apple developer account.
+
+Each widget timeline has an entry every minute for the next hour, plus one at
+every class start and end. That keeps the countdowns and progress bars current
+without the widget reloading constantly.
+
+## Customize
+
+- **Colors:** `Sources/Shared/Palette.swift`
+- **Sample week:** `Sources/Shared/Sample.swift`
+- **Widget layouts:** `Sources/WidgetUI/WidgetViews.swift`
+
+## License
+
+MIT
