@@ -1,11 +1,39 @@
-# Timetable Widget
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="Timetable Widget icon">
+</p>
 
-A minimalist class timetable for macOS, with native desktop widgets that show
-what you have **now** and what's **next**.
+<h1 align="center">Timetable Widget</h1>
 
-![Timetable Widget widgets](docs/widgets-light.png)
+<p align="center">
+  <b>Your class schedule, right on your Mac's desktop.</b><br>
+  A free, minimalist timetable app for macOS with native desktop widgets<br>that show what class you have <b>now</b> and what's <b>next</b>.
+</p>
 
-![Timetable Widget app](docs/app-light.png)
+<p align="center">
+  <a href="https://github.com/maximotomilloso78-crypto/timetable-widget/releases/latest/download/Timetable-Widget.zip"><img src="https://img.shields.io/badge/Download_for_macOS-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/maximotomilloso78-crypto/timetable-widget/releases/latest"><img src="https://img.shields.io/github/v/release/maximotomilloso78-crypto/timetable-widget?label=version&color=111111" alt="Latest version"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-111111" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/Apple_silicon_%26_Intel-111111" alt="Apple silicon and Intel">
+  <img src="https://img.shields.io/badge/price-free-2ea44f" alt="Free">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/maximotomilloso78-crypto/timetable-widget?color=111111" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/widgets-dark.png">
+    <img src="docs/widgets-light.png" alt="The Up Next, Today and Week widgets on the desktop">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/app-dark.png">
+    <img src="docs/app-light.png" alt="The week editor">
+  </picture>
+</p>
 
 ## Features
 
