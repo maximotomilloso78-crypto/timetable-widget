@@ -13,7 +13,7 @@ cd "$(dirname "$0")"
 APP_NAME="Timetable Widget"
 EXECUTABLE="TimetableWidgetApp"
 BUNDLE_ID="${BUNDLE_ID:-app.timetablewidget.mac}"
-VERSION="1.0.0"
+VERSION="1.1.0"
 BUILD_NUMBER="$(date +%Y%m%d%H%M)"
 MIN_MACOS="14.0"
 ARCHS="${ARCHS:-$(uname -m)}"   # e.g. ARCHS="arm64 x86_64" for a universal build

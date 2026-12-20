@@ -25,6 +25,25 @@ what you have **now** and what's **next**.
 
 ## Install
 
+### Download
+
+1. Download **[Timetable-Widget.zip](https://github.com/maximotomilloso78-crypto/timetable-widget/releases/latest/download/Timetable-Widget.zip)**.
+   It runs on macOS 14 Sonoma or later, on Apple silicon and Intel Macs.
+2. Unzip it and drag **Timetable Widget** into your **Applications** folder.
+3. Open it. The first time, macOS says it can't check the app for malicious software,
+   because it isn't signed with a paid Apple developer account. Go to
+   **System Settings → Privacy & Security**, scroll down and click **Open Anyway**
+   next to Timetable Widget. You only do this once.
+
+If macOS still won't open it (or says it's damaged), run this in Terminal and open it again.
+It removes the "downloaded from the internet" mark macOS put on the app:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Timetable Widget.app"
+```
+
+### Build it yourself
+
 You need **macOS 14 Sonoma or later** and Apple's free **Command Line Tools**
 (you don't need the full Xcode app):
 
@@ -43,11 +62,10 @@ cd timetable-widget
 This builds `Timetable Widget.app`, copies it to `/Applications` and opens it.
 It never replaces a different app that happens to have the same name.
 
-**Add the widget:** right-click the desktop → **Edit Widgets…** → search for
-**Timetable Widget** → drag **Up Next**, **Today** or **Week** onto your desktop.
+### Add the widget
 
-> The app is signed ad hoc for your own Mac. If you copy the built app to
-> another Mac, run `./build.sh install` there instead.
+Open the app once, then right-click the desktop → **Edit Widgets…** → search for
+**Timetable Widget** → drag **Up Next**, **Today** or **Week** onto your desktop.
 
 ## Build commands
 
