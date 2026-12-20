@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Your class schedule, right on your Mac's desktop.</b><br>
-  A free, minimalist timetable app for macOS with native desktop widgets<br>that show what class you have <b>now</b> and what's <b>next</b>.
+  A free, minimalist timetable app for macOS with native desktop widgets that show what class you have <b>now</b> and what's <b>next</b>.
 </p>
 
 <p align="center">
