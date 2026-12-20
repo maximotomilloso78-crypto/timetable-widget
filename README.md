@@ -85,9 +85,10 @@ reload. Widgets have to run sandboxed, so the widget gets a read-only exception
 for that one folder (`Resources/Widget.entitlements`). This avoids App Groups,
 which would need a paid Apple developer account.
 
-Each widget timeline has an entry every minute for the next hour, plus one at
-every class start and end. That keeps the countdowns and progress bars current
-without the widget reloading constantly.
+Each widget timeline has an entry at every class start and end and at midnight. While
+something changes by the minute (a class in progress, a countdown to a class later that
+day, or the Week widget's "now" line during school hours) it also has one a minute, for
+the next hour. At night and on days off the widgets aren't redrawn at all.
 
 ## Customize
 

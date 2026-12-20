@@ -451,7 +451,7 @@ struct WeekWidgetView: View {
     var body: some View {
         let days = timetable.visibleWeekdays
         let today = Weekday.iso(of: now)
-        let range = weekRange
+        let range = timetable.weekMinuteRange
         let total = timetable.slots.count
 
         VStack(alignment: .leading, spacing: 10) {
@@ -484,14 +484,6 @@ struct WeekWidgetView: View {
         }
     }
 
-    /// The span of the week's classes, in minutes, rounded to whole hours.
-    private var weekRange: ClosedRange<Int> {
-        let starts = timetable.slots.map(\.start)
-        let ends = timetable.slots.map(\.end)
-        let lo = ((starts.min() ?? 8 * 60) / 60) * 60
-        let hi = Int((Double(ends.max() ?? 17 * 60) / 60).rounded(.up)) * 60
-        return lo...max(lo + 60, hi)
-    }
 }
 
 private struct WeekDayColumn: View {

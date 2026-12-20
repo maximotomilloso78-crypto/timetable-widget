@@ -51,6 +51,29 @@ extension Timetable {
         occurrences(on: now).first { $0.isLive(at: now) }
     }
 
+    /// The span of the week's classes, in minutes, rounded to whole hours (the Week widget's rows).
+    var weekMinuteRange: ClosedRange<Int> {
+        let lo = ((slots.map(\.start).min() ?? 8 * 60) / 60) * 60
+        let hi = Int((Double(slots.map(\.end).max() ?? 17 * 60) / 60).rounded(.up)) * 60
+        return lo...max(lo + 60, hi)
+    }
+
+    /// Whether the widgets show anything that changes minute by minute at `date`: a class in
+    /// progress, a countdown to a class later that day ("in 25 min"), or the Week widget's
+    /// "now" line during school hours. The rest of the time they only change when a class
+    /// starts or ends, or at midnight, so they needn't be redrawn every minute.
+    func changesEveryMinute(at date: Date, calendar: Calendar = .current) -> Bool {
+        // The line moves every minute of school hours, and goes away the minute after.
+        let hours = weekMinuteRange
+        if visibleWeekdays.contains(Weekday.iso(of: date, calendar: calendar)),
+           (hours.lowerBound...hours.upperBound + 1).contains(Minutes.of(date, calendar: calendar)) {
+            return true
+        }
+        return occurrences(on: date, calendar: calendar).contains { occ in
+            occ.start.addingTimeInterval(-4 * 3600) <= date && date < occ.end
+        }
+    }
+
     /// Classes that start after `now`, looking up to eight days ahead.
     func upcoming(after now: Date, limit: Int = 10) -> [ClassOccurrence] {
         Array(occurrences(from: now, days: 8).filter { $0.start > now }.prefix(limit))

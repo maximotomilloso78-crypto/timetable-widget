@@ -38,9 +38,13 @@ struct TimetableProvider: TimelineProvider {
         let minute = cal.dateInterval(of: .minute, for: now)?.start ?? now
         let horizon = minute.addingTimeInterval(2 * 24 * 3600)
 
-        var dates: Set<Date> = []
-        // One entry a minute for the next hour keeps countdowns and progress bars fresh.
-        for i in 0..<60 { dates.insert(minute.addingTimeInterval(Double(i) * 60)) }
+        var dates: Set<Date> = [minute]
+        // One entry a minute for the next hour keeps countdowns and progress bars fresh, but only
+        // while something on the widgets changes by the minute (not at night or on days off).
+        for i in 1..<60 {
+            let date = minute.addingTimeInterval(Double(i) * 60)
+            if timetable.changesEveryMinute(at: date, calendar: cal) { dates.insert(date) }
+        }
         // Plus every class boundary and midnight for the next two days.
         for occ in timetable.occurrences(from: now, days: 3) {
             dates.insert(occ.start)
